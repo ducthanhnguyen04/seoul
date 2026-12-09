@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#211e39">
-    <title>Blast the Boba! ✨</title>
+    <meta name="theme-color" content="#0f1a36">
+    <title>Seoul Street Defender 🏙️</title>
     <style>
         :root {
             --purple: #a78bfa;
-            --dark: #252044;
+            --dark: #0a1226;
             --pink: #ff9fc7;
-            --teal: #75d9c3;
-            --orange: #ffb36b;
+            --teal: #5b9bf0;
+            --orange: #e0414d;
         }
 
         * {
@@ -26,7 +26,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: #211e39;
+            background: #0f1a36;
             font-family: "Trebuchet MS", Arial, sans-serif;
             color: white;
         }
@@ -40,14 +40,14 @@
             font-family: monospace;
             font-size: clamp(20px, 4vw, 34px);
             color: #ffcc86;
-            text-shadow: 4px 4px #754d86;
+            text-shadow: 4px 4px #cd2e3a;
             margin: 0 0 12px;
             line-height: 1.5;
             font-weight: 900;
         }
 
         .subtitle {
-            color: #c9c0ed;
+            color: #cfd9f0;
             margin-bottom: 20px;
             font-size: 15px;
         }
@@ -58,8 +58,8 @@
             align-items: center;
             gap: 10px;
             padding: 12px 16px;
-            background: #383253;
-            border: 3px solid #75649b;
+            background: #15233f;
+            border: 3px solid #b8923b;
             border-bottom: none;
             border-radius: 15px 15px 0 0;
             flex-wrap: wrap;
@@ -73,7 +73,7 @@
         }
 
         .stat span {
-            color: #8ee7d1;
+            color: #ffd98a;
         }
 
         .hearts {
@@ -84,8 +84,8 @@
         .canvas-container {
             position: relative;
             overflow: hidden;
-            border: 3px solid #75649b;
-            background: #302e53;
+            border: 3px solid #b8923b;
+            background: #14203f;
             line-height: 0;
         }
 
@@ -101,7 +101,7 @@
             position: absolute;
             inset: 0;
             display: flex;
-            background: rgba(29, 25, 54, .82);
+            background: rgba(8, 14, 34, .85);
             backdrop-filter: blur(3px);
             padding: 16px;
             z-index: 2;
@@ -119,10 +119,10 @@
             width: min(560px, 100%);
             margin: auto;
             padding: 22px 20px;
-            background: #49416b;
-            border: 4px solid #c2a6fa;
+            background: #1d2c52;
+            border: 4px solid #e0b84f;
             border-radius: 20px;
-            box-shadow: 0 8px 0 #252044;
+            box-shadow: 0 8px 0 #0a1226;
             line-height: 1.5;
         }
 
@@ -139,7 +139,7 @@
 
         .modal p {
             font-size: 15px;
-            color: #eee6ff;
+            color: #eef3ff;
             line-height: 1.6;
             margin: 8px 0;
         }
@@ -158,7 +158,7 @@
             padding: 10px 12px;
             font-size: 14px;
             line-height: 1.7;
-            color: #eee6ff;
+            color: #eef3ff;
         }
 
         .rule-box strong {
@@ -173,7 +173,7 @@
             position: sticky;
             bottom: 0;
             padding: 10px 0 2px;
-            background: linear-gradient(rgba(73, 65, 107, 0), #49416b 35%);
+            background: linear-gradient(rgba(29, 44, 82, 0), #1d2c52 35%);
         }
 
         .duration-picker {
@@ -187,25 +187,25 @@
         .duration-option {
             min-width: 105px;
             padding: 12px 18px;
-            color: #eee6ff;
-            background: #393252;
-            border: 3px solid #8575aa;
-            box-shadow: 0 4px 0 #252044;
+            color: #eef3ff;
+            background: #22345e;
+            border: 3px solid #6d86bf;
+            box-shadow: 0 4px 0 #0a1226;
         }
 
         .duration-option:hover {
-            box-shadow: 0 6px 0 #252044;
+            box-shadow: 0 6px 0 #0a1226;
         }
 
         .duration-option.selected {
-            color: #302444;
-            background: #a7e8d2;
-            border-color: #d0ffe9;
-            box-shadow: 0 4px 0 #4c9c88;
+            color: #3a2308;
+            background: #ffd98a;
+            border-color: #fff0c4;
+            box-shadow: 0 4px 0 #b8862b;
         }
 
         .duration-option.selected:hover {
-            box-shadow: 0 6px 0 #4c9c88;
+            box-shadow: 0 6px 0 #b8862b;
         }
 
         button {
@@ -216,9 +216,9 @@
             font-size: 13px;
             padding: 15px 22px;
             border-radius: 12px;
-            background: #ffb36b;
-            color: #442e55;
-            box-shadow: 0 5px 0 #c47753;
+            background: #e0414d;
+            color: #ffffff;
+            box-shadow: 0 5px 0 #8f1f2b;
             transition: transform .1s, box-shadow .1s;
             touch-action: manipulation;
             user-select: none;
@@ -227,12 +227,12 @@
 
         button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 7px 0 #c47753;
+            box-shadow: 0 7px 0 #8f1f2b;
         }
 
         button:active {
             transform: translateY(4px);
-            box-shadow: 0 1px 0 #c47753;
+            box-shadow: 0 1px 0 #8f1f2b;
         }
 
         button:focus-visible {
@@ -246,44 +246,44 @@
             align-items: center;
             gap: 13px;
             padding: 16px;
-            background: #383253;
-            border: 3px solid #75649b;
+            background: #15233f;
+            border: 3px solid #b8923b;
             border-top: none;
             border-radius: 0 0 15px 15px;
             flex-wrap: wrap;
         }
 
         .move-button {
-            background: #75d9c3;
-            color: #263c4b;
-            box-shadow: 0 5px 0 #408f83;
+            background: #5b9bf0;
+            color: #0c1a33;
+            box-shadow: 0 5px 0 #2c5ea8;
             min-width: 55px;
             padding: 14px;
             font-size: 18px;
         }
 
         .move-button:active {
-            box-shadow: 0 1px 0 #408f83;
+            box-shadow: 0 1px 0 #2c5ea8;
         }
 
         .cast-button {
-            background: #b69bff;
-            box-shadow: 0 5px 0 #7660bd;
-            color: #2c2352;
+            background: #ffd166;
+            box-shadow: 0 5px 0 #b8862b;
+            color: #3a2308;
             min-width: 190px;
         }
 
         .cast-button:hover {
-            box-shadow: 0 7px 0 #7660bd;
+            box-shadow: 0 7px 0 #b8862b;
         }
 
         .cast-button:active {
-            box-shadow: 0 1px 0 #7660bd;
+            box-shadow: 0 1px 0 #b8862b;
         }
 
         .hint {
             font-size: 13px;
-            color: #c9c0ed;
+            color: #cfd9f0;
         }
 
         @media (max-width: 700px) {
@@ -349,8 +349,8 @@
 
 <body>
     <div class="game-wrapper">
-        <h1>✨ Adventure with ShiCheng ✨</h1>
-        <div class="subtitle">Adventure with ShiCheng!</div>
+        <h1>🏙️ Adventure in Seoul 🏙️</h1>
+        <div class="subtitle">Explore Seoul (서울) with ShiCheng!</div>
 
         <div class="hud">
             <div class="stat">SCORE: <span id="score">0</span></div>
@@ -359,12 +359,12 @@
         </div>
 
         <div class="canvas-container">
-            <canvas id="game" width="900" height="520" aria-label="Blast the Boba game area"></canvas>
+            <canvas id="game" width="900" height="520" aria-label="Seoul game area"></canvas>
 
             <div class="overlay" id="startOverlay">
                 <div class="modal">
-                    <h2>ShiCheng!</h2>
-                    <p>The yummy monsters are coming! Protect your magical forest by throwing green veggies at them.</p>
+                    <h2>Welcome to Seoul! 서울</h2>
+                    <p>Cute street-food monsters are invading Seoul! Help ShiCheng protect the city's landmarks by throwing broccoli at them.</p>
                     <div class="rules">
                         <div class="rule-box"><strong>CONTROLS</strong>
                             🏃 Run: A / D (or ◀ ▶ keys)<br>
@@ -375,9 +375,9 @@
                         </div>
                         <div class="rule-box"><strong>CHALLENGES</strong>
                             🔥 Hit food in a row for combos<br>
-                            🧋 Pop, jump or lie down to dodge pearls<br>
+                            🧋 Pop, jump or lie down to dodge bubble-tea pearls<br>
                             ⚠️ "!" means food is falling there<br>
-                            🍎🥕 Don't shoot healthy friends (-2)
+                            🥬🍚 Don't shoot healthy Korean dishes (-2)
                         </div>
                     </div>
                     <p><strong>Choose your play time:</strong></p>
@@ -397,6 +397,7 @@
                     <p id="endMessage">Great adventure!</p>
                     <p>⭐ Final Score: <strong id="finalScore">0</strong></p>
                     <p>🔥 Best Combo: <strong id="bestCombo">0</strong></p>
+                    <p id="seoulFact" style="font-size:13px;color:#ffd98a">🏯 </p>
                     <div class="modal-actions"><button id="restartBtn">PLAY AGAIN</button></div>
                 </div>
             </div>
@@ -431,8 +432,8 @@
         const startOverlay = document.getElementById("startOverlay");
         const endOverlay = document.getElementById("endOverlay");
 
-        const foods = ["🧋", "🍗", "🍩", "🍦", "🍟"];
-        const healthyFoods = ["🍎", "🥕"];   // friends: do NOT shoot these!
+        const foods = ["🧋", "🍗", "🍢", "🍦", "🍜"];
+        const healthyFoods = ["🥬", "🍚"];   // friends: do NOT shoot these!
 
         let gameState = "ready";
         let score = 0;
@@ -497,66 +498,126 @@
         // ==================================================
         // BACKGROUND
         // ==================================================
-        const starsBg = Array.from({ length: 65 }, () => ({
-            x: Math.random() * W,
-            y: Math.random() * H,
-            size: Math.random() * 3 + 1,
-            alpha: Math.random()
-        }));
+        const SEOUL_FACTS = [
+            "Seoul has been Korea's capital for over 600 years, since 1394.",
+            "Gyeongbokgung, built in 1395, is the largest of Seoul's Five Grand Palaces.",
+            "N Seoul Tower stands on Namsan Mountain, about 480 m above sea level.",
+            "Lotte World Tower is 555 m tall, one of the tallest buildings in the world.",
+            "The Han River runs through the heart of Seoul, dividing the city north and south."
+        ];
 
-        const trees = Array.from({ length: 18 }, (_, i) => ({
-            x: i * 55 + Math.random() * 20,
-            h: 90 + Math.random() * 120,
-            color: ["#385d64", "#385269", "#514a70", "#396d65"][i % 4]
+        // Static layer (sky, Namsan + N Seoul Tower, skyline, Gwanghwamun gate, blossoms, street) is painted once.
+        const bgLayer = document.createElement("canvas");
+        bgLayer.width = W; bgLayer.height = H;
+        (function paintSeoul() {
+            const g = bgLayer.getContext("2d");
+            let seed = 11;
+            const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+            const poly = (pts, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach(p => g.lineTo(...p)); g.closePath(); g.fill(); };
+
+            const sky = g.createLinearGradient(0, 0, 0, 450);
+            sky.addColorStop(0, "#0b1233"); sky.addColorStop(0.6, "#2d2a6e"); sky.addColorStop(1, "#d4687f");
+            g.fillStyle = sky; g.fillRect(0, 0, W, H);
+
+            g.fillStyle = "rgba(255,241,201,.18)"; g.beginPath(); g.arc(700, 72, 44, 0, 7); g.fill();
+            g.fillStyle = "#fff1c9"; g.beginPath(); g.arc(700, 72, 27, 0, 7); g.fill();
+
+            // Namsan hill + N Seoul Tower
+            g.fillStyle = "#1a2158"; g.beginPath(); g.moveTo(0, 450); g.lineTo(0, 385);
+            g.quadraticCurveTo(90, 335, 170, 338); g.quadraticCurveTo(250, 258, 310, 264);
+            g.quadraticCurveTo(390, 268, 450, 345); g.quadraticCurveTo(520, 385, 620, 365); g.lineTo(680, 450); g.fill();
+            poly([[302, 264], [304, 190], [310, 190], [312, 264]], "#cfd6ee");
+            g.fillStyle = "#ffe9a8"; g.fillRect(292, 196, 26, 11); g.fillRect(297, 190, 16, 6);
+            g.fillStyle = "#cfd6ee"; g.fillRect(306, 150, 2, 42);
+
+            // City skyline with lit windows (leave a gap for Lotte World Tower)
+            for (let x = -10; x < W; ) {
+                const w = 38 + rnd() * 34, h = 70 + rnd() * 100;
+                if (x > 745 && x < 835) { x += w; continue; }
+                g.fillStyle = rnd() < 0.5 ? "#141a45" : "#1b2152"; g.fillRect(x, 450 - h, w, h);
+                for (let wy = 450 - h + 8; wy < 440; wy += 12)
+                    for (let wx = x + 6; wx < x + w - 6; wx += 10)
+                        if (rnd() < 0.38) { g.fillStyle = rnd() < 0.8 ? "#ffd98a" : "#8fd3ff"; g.fillRect(wx, wy, 4, 6); }
+                x += w + 2;
+            }
+            poly([[768, 450], [786, 150], [795, 96], [804, 150], [822, 450]], "#27316e");
+            g.fillStyle = "#6f86d6"; g.fillRect(794, 100, 2, 350); g.fillRect(783, 200, 2, 250); g.fillRect(805, 200, 2, 250);
+
+            // Gwanghwamun gate
+            g.fillStyle = "#6b6a7d"; g.fillRect(440, 405, 160, 45);
+            g.fillStyle = "#0e1128";
+            [478, 520, 562].forEach(cx => { g.fillRect(cx - 14, 424, 28, 26); g.beginPath(); g.arc(cx, 424, 14, Math.PI, 0); g.fill(); });
+            g.fillStyle = "#8c2f3a"; g.fillRect(455, 380, 130, 25);
+            g.fillStyle = "#c2414c"; for (let px = 458; px < 585; px += 21) g.fillRect(px, 380, 5, 25);
+            g.fillStyle = "#2f8f7a"; g.fillRect(448, 372, 144, 4); g.fillStyle = "#3f6fd0"; g.fillRect(448, 376, 144, 3);
+            g.fillStyle = "#2a2f55"; g.beginPath(); g.moveTo(418, 352); g.quadraticCurveTo(450, 376, 490, 372);
+            g.lineTo(550, 372); g.quadraticCurveTo(590, 376, 622, 352); g.quadraticCurveTo(595, 338, 560, 330);
+            g.lineTo(480, 330); g.quadraticCurveTo(445, 338, 418, 352); g.fill();
+            g.fillStyle = "#8c2f3a"; g.fillRect(488, 326, 64, 8);
+            g.fillStyle = "#2a2f55"; g.beginPath(); g.moveTo(458, 318); g.quadraticCurveTo(480, 334, 505, 330);
+            g.lineTo(535, 330); g.quadraticCurveTo(560, 334, 582, 318); g.quadraticCurveTo(560, 300, 535, 296);
+            g.lineTo(505, 296); g.quadraticCurveTo(480, 300, 458, 318); g.fill();
+            g.fillStyle = "#ffd98a"; [452, 520, 588].forEach(lx => { g.fillRect(lx, 392, 5, 10); });
+
+            // Cherry blossom trees
+            [60, 385, 705, 868].forEach((tx, i) => {
+                g.fillStyle = "#4a3040"; g.fillRect(tx - 5, 385, 10, 65);
+                [[0, 365, 36], [-26, 380, 26], [26, 378, 28], [0, 345, 24]].forEach(([dx, dy, r], k) => {
+                    g.fillStyle = ["#ffb7d1", "#ff9fc7", "#ffd3e3"][(i + k) % 3];
+                    g.beginPath(); g.arc(tx + dx, dy, r, 0, 7); g.fill();
+                });
+            });
+
+            // Paved street
+            g.fillStyle = "#2a2c4a"; g.fillRect(0, 450, W, 70);
+            g.fillStyle = "#6e7090"; g.fillRect(0, 450, W, 8);
+            g.fillStyle = "#3a3d62";
+            g.fillRect(0, 482, W, 2); g.fillRect(0, 506, W, 2);
+            for (let x = 0; x < W; x += 60) { g.fillRect(x, 458, 2, 24); g.fillRect(x + 30, 484, 2, 22); g.fillRect(x, 508, 2, 12); }
+        })();
+
+        const petals = Array.from({ length: 36 }, () => ({
+            x: Math.random() * W, y: Math.random() * H, vx: 14 + Math.random() * 16,
+            vy: 18 + Math.random() * 18, ph: Math.random() * 6, s: 3 + Math.random() * 3
         }));
+        const twinkles = Array.from({ length: 45 }, () => ({ x: Math.random() * W, y: Math.random() * 230, size: Math.random() * 2 + 1, a: Math.random() }));
+        const neonSigns = [["치킨", 150, "#ffd24a"], ["서울", 655, "#ff5fa2"], ["카페", 385, "#5fe0ff"]];
 
         function drawBackground() {
-            const gradient = ctx.createLinearGradient(0, 0, 0, H);
-            gradient.addColorStop(0, "#333050");
-            gradient.addColorStop(0.55, "#51476b");
-            gradient.addColorStop(1, "#8b665f");
-            ctx.fillStyle = gradient;
-            ctx.fillRect(0, 0, W, H);
+            const T = performance.now() / 1000;
+            ctx.drawImage(bgLayer, 0, 0);
 
-            ctx.fillStyle = "#ffdcaa";
-            ctx.fillRect(735, 55, 35, 35);
-            ctx.fillRect(725, 65, 55, 15);
-
-            starsBg.forEach(s => {
-                ctx.globalAlpha = 0.4 + Math.sin(elapsed * 2 + s.alpha * 5) * 0.3;
-                ctx.fillStyle = "#fff3bd";
-                ctx.fillRect(s.x, s.y, s.size, s.size);
+            twinkles.forEach(s => {
+                ctx.globalAlpha = 0.35 + Math.sin(T * 2 + s.a * 6) * 0.3;
+                ctx.fillStyle = "#fff3bd"; ctx.fillRect(s.x, s.y, s.size, s.size);
             });
             ctx.globalAlpha = 1;
 
-            trees.forEach(t => {
-                ctx.fillStyle = "#352f50";
-                ctx.fillRect(t.x + 20, H - t.h + 40, 15, t.h);
-                ctx.fillStyle = t.color;
-                ctx.fillRect(t.x, H - t.h, 55, 65);
-                ctx.fillRect(t.x - 12, H - t.h + 25, 25, 55);
-                ctx.fillRect(t.x + 40, H - t.h + 30, 25, 45);
+            // Blinking red light on N Seoul Tower
+            ctx.fillStyle = Math.floor(T * 1.5) % 2 ? "#ff3b4e" : "#6a1a28";
+            ctx.fillRect(305, 147, 4, 4);
+
+            // Vertical Hangul neon signboards on poles
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            neonSigns.forEach(([txt, x, col], i) => {
+                const on = Math.sin(T * 3 + i * 2) > -0.85 ? 1 : 0.45;
+                ctx.fillStyle = "#3a3d62"; ctx.fillRect(x - 2, 395, 4, 55);
+                ctx.fillStyle = "rgba(10,14,40,.9)"; ctx.fillRect(x - 19, 322, 38, 78);
+                ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.strokeRect(x - 19, 322, 38, 78);
+                ctx.save(); ctx.globalAlpha = on; ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.fillStyle = col;
+                ctx.font = 'bold 24px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+                ctx.fillText(txt[0], x, 347); ctx.fillText(txt[1], x, 376);
+                ctx.restore();
             });
 
-            ctx.fillStyle = "#345d58";
-            ctx.fillRect(0, 450, W, 70);
-            ctx.fillStyle = "#50836d";
-            ctx.fillRect(0, 450, W, 8);
-
-            for (let i = 0; i < W; i += 30) {
-                ctx.fillStyle = "#78aa79";
-                ctx.fillRect(i, 465 + Math.sin(i) * 4, 8, 5);
-            }
-
-            for (let i = 0; i < 14; i++) {
-                const x = i * 70 + 20;
-                ctx.fillStyle = ["#ffb5c8", "#ffd47e", "#bba4ff"][i % 3];
-                ctx.fillRect(x, 490, 7, 7);
-                ctx.fillRect(x + 7, 483, 7, 7);
-                ctx.fillRect(x + 14, 490, 7, 7);
-                ctx.fillStyle = "#ffe8a5";
-                ctx.fillRect(x + 7, 490, 7, 7);
-            }
+            // Falling cherry-blossom petals
+            ctx.fillStyle = "#ffc2da";
+            petals.forEach(p => {
+                const px = (p.x + T * p.vx + Math.sin(T + p.ph) * 18) % (W + 20);
+                const py = (p.y + T * p.vy) % H;
+                ctx.globalAlpha = 0.85; ctx.fillRect(px, py, p.s, p.s * 0.7);
+            });
+            ctx.globalAlpha = 1;
         }
 
         function pixel(x, y, w, h, color) {
@@ -994,7 +1055,7 @@
                 x,
                 y: -40,
                 vy: 0,
-                emoji: Math.random() < 0.5 ? "🍩" : "🍦",
+                emoji: Math.random() < 0.5 ? "🍢" : "🍦",
                 warn: 1.1,
                 state: "warning",
                 remove: false
@@ -1594,15 +1655,16 @@
 
             if (bossDefeated) {
                 title.textContent = "YOU DID IT! ✨";
-                message.textContent = "Congratulations, you resisted the temptation!";
+                message.textContent = "Seoul is safe! You resisted the street-food temptation!";
             } else if (hearts <= 0) {
                 title.textContent = "OH NO! 💔";
-                message.textContent = "The yummy monsters got you! Try again, little wizard!";
+                message.textContent = "The street-food monsters got you! Try again, explorer!";
             } else {
                 title.textContent = "TIME IS UP! ⏰";
-                message.textContent = "What a magical adventure! Great job, little wizard!";
+                message.textContent = "What a great trip through Seoul! Well done, explorer!";
             }
 
+            document.getElementById("seoulFact").textContent = "🏯 " + SEOUL_FACTS[Math.floor(Math.random() * SEOUL_FACTS.length)];
             endOverlay.classList.remove("hidden");
         }
 
