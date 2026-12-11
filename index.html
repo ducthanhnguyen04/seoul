@@ -146,9 +146,14 @@
             transition: transform .6s var(--e), background .4s;
         }
 
-        #hd.sc {
+        #hd.sc::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
             background: rgba(14, 16, 19, .7);
-            backdrop-filter: blur(14px)
+            backdrop-filter: blur(14px);
+            pointer-events: none
         }
 
         #hd.hide {
@@ -764,6 +769,11 @@
         }
 
         @media(max-width:800px) {
+            .logo {
+                position: relative;
+                z-index: 3
+            }
+
             #mb {
                 display: block;
                 position: relative;
@@ -773,11 +783,14 @@
             #nav {
                 position: fixed;
                 inset: 0;
+                z-index: 2;
                 background: var(--ink);
                 flex-direction: column;
-                justify-content: center;
-                padding: 2rem;
-                font: 900 2.2rem var(--serif);
+                justify-content: flex-start;
+                gap: .9rem;
+                padding: 5.5rem 2rem 2.5rem;
+                overflow-y: auto;
+                font: 900 clamp(1.45rem, 6vw, 2rem)/1.25 var(--serif);
                 clip-path: circle(0 at 100% 0);
                 transition: clip-path .8s var(--e)
             }
@@ -877,8 +890,10 @@
             color: var(--ink)
         }
 
-        #nav {
-            gap: clamp(.8rem, 1.6vw, 1.6rem)
+        @media(min-width:801px) {
+            #nav {
+                gap: clamp(.8rem, 1.6vw, 1.6rem)
+            }
         }
 
         @media(max-width:800px) {
@@ -1148,6 +1163,30 @@
             width: 100%;
             height: auto;
             display: block
+        }
+
+        @media(max-width:800px) {
+            .map-sec .big::after,
+            .char-sec .big::after {
+                width: 44px;
+                margin-top: .5rem
+            }
+
+            .map-sec .hint,
+            .char-sec .hint {
+                margin-bottom: 1.25rem;
+                font-size: .95rem
+            }
+
+            .map-box,
+            .char-box {
+                border-radius: 10px
+            }
+
+            .map-box img,
+            .char-box img {
+                touch-action: pan-y pinch-zoom
+            }
         }
 
         @media(max-width:800px) {
@@ -1532,7 +1571,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = T(o ? 'Đóng' : 'Menu');
             $$('#nav a').forEach((a, i) => a.style.transitionDelay = o ? `${.25 + i * .07}s` : '0s')
         };
-        $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mb.textContent = T('Menu') }));
+        $$('#nav a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); mb.textContent = T('Menu') }));
 
         /* ---------- Chuyển trang mượt khi đổi hash ---------- */
         $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -1652,7 +1691,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         if (!RM) {
             gsap.from('.pp', { scale: .88, opacity: 0, y: 40, duration: 1, stagger: .15, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pp', start: 'top 80%' } });
             gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } });
-            ['.map-box', '.char-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 82%' } }));
+            ['.map-box', '.char-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
         }
         {
             const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
