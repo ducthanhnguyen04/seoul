@@ -1016,13 +1016,6 @@
             color: var(--ink)
         }
 
-        .vid .big,
-        .vid .hint,
-        .vbox {
-            max-width: 1280px;
-            margin-inline: auto
-        }
-
         .vid .big {
             color: var(--indigo)
         }
@@ -1033,6 +1026,8 @@
 
         .vbox {
             position: relative;
+            max-width: 1280px;
+            margin-inline: auto;
             aspect-ratio: 16/9;
             border-radius: var(--r);
             overflow: hidden;
@@ -1106,6 +1101,55 @@
             padding: 0 .25rem
         }
 
+        .map-sec {
+            background: #f5f1e8;
+            color: var(--ink)
+        }
+
+        .char-sec {
+            background: #eaeff5;
+            color: var(--ink)
+        }
+
+        .map-sec .big::after,
+        .char-sec .big::after {
+            content: "";
+            display: block;
+            width: 56px;
+            height: 3px;
+            background: var(--gold);
+            margin-top: .7rem;
+            border-radius: 2px
+        }
+
+        .map-sec .hint,
+        .char-sec .hint {
+            color: #4a453e;
+            margin-bottom: 2rem
+        }
+
+        .map-box,
+        .char-box {
+            max-width: 1024px;
+            margin-inline: auto;
+            border-radius: var(--r);
+            overflow: hidden;
+            background: #f4ece0;
+            border: 1px solid rgba(14, 16, 19, .08);
+            box-shadow: 0 18px 44px rgba(14, 16, 19, .09)
+        }
+
+        .char-box {
+            background: #fff
+        }
+
+        .map-box img,
+        .char-box img {
+            width: 100%;
+            height: auto;
+            display: block
+        }
+
         @media(max-width:800px) {
             .pp {
                 aspect-ratio: 4/3
@@ -1142,7 +1186,7 @@
                 data-l="vi">VI</button><button data-l="zh" lang="zh-Hant">繁</button></div>
         <button id="mb" aria-label="Mở menu" aria-expanded="false">Menu</button>
         <nav id="nav"><a href="#mua">Bốn mùa</a><a href="#diem-den">Điểm đến</a><a href="#lich-su">Lịch sử</a><a
-                href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#game">Trò
+                href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#map">Bản đồ</a><a href="#character">Nhân vật</a><a href="#game">Trò
                 chơi</a></nav>
     </header>
 
@@ -1294,6 +1338,22 @@
             </div>
         </section>
 
+        <section id="map" class="map-sec">
+            <h2 class="big">Bản đồ</h2>
+            <p class="hint">Lên kế hoạch chuyến đi với lộ trình 3 ngày 2 đêm tại Seoul cùng các món ăn gợi ý và mẹo du lịch.</p>
+            <div class="map-box">
+                <img src="images/Map.jpg" alt="Bản đồ hành trình Seoul 3 ngày 2 đêm" loading="lazy">
+            </div>
+        </section>
+
+        <section id="character" class="char-sec">
+            <h2 class="big">Nhân vật</h2>
+            <p class="hint">Hồ sơ thiết kế nhân vật đồng hành trong hành trình khám phá Seoul.</p>
+            <div class="char-box">
+                <img src="images/character.png" alt="Bảng thiết kế nhân vật Lâm Tiểu Hạ" loading="lazy">
+            </div>
+        </section>
+
         <section id="game" class="game-sec"><span class="bgk" aria-hidden="true">놀이</span>
             <div class="game-wrap">
                 <h2 class="big">Trò chơi Seoul</h2>
@@ -1334,6 +1394,8 @@
 Lịch sử|History|歷史
 Poster|Poster|海報
 Video|Video|影片
+Bản đồ|Map|地圖
+Nhân vật|Character|角色
 Trò chơi|Game|遊戲
 Hành trình|Journey|旅程
 Seoul,|Seoul,|首爾,
@@ -1405,6 +1467,10 @@ Video ngắn giới thiệu Seoul|Short video introducing Seoul|介紹首爾的�
 Phát hoặc dừng video|Play or pause video|播放或暫停影片
 Bật hoặc tắt tiếng|Turn sound on or off|開啟或關閉聲音
 Tua video|Seek video|拖曳進度條
+Lên kế hoạch chuyến đi với lộ trình 3 ngày 2 đêm tại Seoul cùng các món ăn gợi ý và mẹo du lịch.|Plan your trip with this 3-day, 2-night Seoul route, with must-try foods and travel tips.|透過首爾 3 天 2 夜慢活路線規劃行程，附上必吃美食與旅遊小貼士。
+Bản đồ hành trình Seoul 3 ngày 2 đêm|Seoul 3-day 2-night itinerary map|首爾 3 天 2 夜行程地圖
+Hồ sơ thiết kế nhân vật đồng hành trong hành trình khám phá Seoul.|Character design sheet for our Seoul travel story.|首爾旅程故事的角色設計設定圖。
+Bảng thiết kế nhân vật Lâm Tiểu Hạ|Lin Xiaoxia character design sheet|林小夏角色設計設定圖
 Trò chơi Seoul|Seoul Game|首爾小遊戲
 Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.|Explore Seoul through a fun mini challenge. Click the button below to start playing.|透過有趣的小挑戰探索首爾。點擊下方按鈕開始遊玩。
 Play Game|Play Game|Play Game
@@ -1585,7 +1651,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         /* ---------- Poster + video ngắn ---------- */
         if (!RM) {
             gsap.from('.pp', { scale: .88, opacity: 0, y: 40, duration: 1, stagger: .15, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pp', start: 'top 80%' } });
-            gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } })
+            gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } });
+            ['.map-box', '.char-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 82%' } }));
         }
         {
             const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
