@@ -1182,6 +1182,104 @@
             border: 0
         }
 
+        .pres-box.is-mob {
+            height: auto
+        }
+
+        .pres-mob[hidden] {
+            display: none
+        }
+
+        .pres-mob {
+            display: flex;
+            flex-direction: column;
+            background: #2b2b2b;
+            color: #fff
+        }
+
+        .pres-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .6rem;
+            padding: .55rem .75rem;
+            background: #323639;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            font-size: .85rem
+        }
+
+        .pres-title {
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .pres-nav {
+            display: flex;
+            align-items: center;
+            gap: .4rem;
+            flex: none
+        }
+
+        .pres-nav button {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            background: rgba(255, 255, 255, .08);
+            color: #fff;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: grid;
+            place-items: center
+        }
+
+        .pres-nav button:disabled {
+            opacity: .35;
+            cursor: default
+        }
+
+        #presPage {
+            min-width: 3.4rem;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-size: .82rem;
+            color: rgba(255, 255, 255, .9)
+        }
+
+        .pres-stage {
+            position: relative;
+            min-height: 210px;
+            display: grid;
+            place-items: center;
+            background: #1f2224;
+            touch-action: pan-y pinch-zoom
+        }
+
+        #presCanvas {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .pres-status {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 1.2rem;
+            text-align: center;
+            font-size: .9rem;
+            color: rgba(255, 255, 255, .88);
+            background: rgba(31, 34, 36, .85)
+        }
+
+        .pres-status[hidden] {
+            display: none
+        }
+
         .map-box,
         .char-box {
             max-width: 1024px;
@@ -1228,7 +1326,24 @@
 
             .pres-box {
                 margin-top: 1.4rem;
-                height: clamp(380px, 62svh, 640px)
+                height: clamp(280px, 52svh, 480px)
+            }
+
+            .pres-box.is-mob {
+                height: auto
+            }
+
+            .pres-sec .big {
+                font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+                overflow-wrap: break-word
+            }
+
+            .pres-sec .cta {
+                width: 100%;
+                max-width: 340px;
+                text-align: center;
+                padding: .9rem 1.4rem;
+                font-size: .95rem
             }
 
             .map-box img,
@@ -1456,8 +1571,22 @@
                 <h2 class="big">Presentation</h2>
                 <p class="hint">Bài thuyết trình dự án: cách chúng tôi thực hiện nội dung, hình ảnh, poster, video, trang web và trò chơi bằng AI.</p>
                 <a href="images/slide.pdf" target="_blank" rel="noopener noreferrer" class="cta mag">Mở bài thuyết trình (PDF)</a>
-                <div class="pres-box">
-                    <iframe src="images/slide.pdf" title="Presentation PDF" aria-label="Bài thuyết trình dự án Seoul (PDF)" loading="lazy"></iframe>
+                <div class="pres-box" id="presBox">
+                    <iframe id="presFrame" src="images/slide.pdf" title="Presentation PDF" aria-label="Bài thuyết trình dự án Seoul (PDF)" loading="lazy"></iframe>
+                    <div class="pres-mob" id="presMob" hidden>
+                        <div class="pres-bar">
+                            <span class="pres-title">Presentation</span>
+                            <div class="pres-nav">
+                                <button type="button" id="presPrev" aria-label="Slide trước" disabled>‹</button>
+                                <span id="presPage">1 / —</span>
+                                <button type="button" id="presNext" aria-label="Slide tiếp theo" disabled>›</button>
+                            </div>
+                        </div>
+                        <div class="pres-stage" id="presStage">
+                            <canvas id="presCanvas"></canvas>
+                            <div class="pres-status" id="presStatus">Đang tải slide...</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1578,6 +1707,10 @@ Play Game|Play Game|Play Game
 Bài thuyết trình dự án: cách chúng tôi thực hiện nội dung, hình ảnh, poster, video, trang web và trò chơi bằng AI.|Our project presentation: how we made the text, images, poster, video, website and games with AI.|專案簡報：我們如何運用 AI 製作文字、圖片、海報、影片、網站與小遊戲。
 Mở bài thuyết trình (PDF)|Open the presentation (PDF)|開啟簡報 (PDF)
 Bài thuyết trình dự án Seoul (PDF)|Seoul project presentation (PDF)|首爾專案簡報 (PDF)
+Slide trước|Previous slide|上一頁
+Slide tiếp theo|Next slide|下一頁
+Đang tải slide...|Loading slides...|正在載入簡報...
+Không thể tải xem trước trên trình duyệt này. Vui lòng nhấn nút bên trên để mở PDF.|Inline preview is unavailable in this browser. Tap the button above to open the PDF.|此瀏覽器無法內嵌預覽，請點擊上方按鈕開啟 PDF。
 © 2026 Seoul – Hành trình. Giá và quy định có thể thay đổi, hãy kiểm tra trước chuyến đi.|© 2026 Seoul – Journey. Prices and rules may change; check before you travel.|© 2026 首爾・旅程。價格與規定可能變動,出發前請再確認。
 Menu|Menu|選單
 Đóng|Close|關閉
@@ -1785,8 +1918,105 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             if (!RM) new IntersectionObserver(([e]) => { if (!document.contains(v)) return; if (e.isIntersecting && !manual) v.play().catch(() => { }); else v.pause() }, { threshold: .5 }).observe(v)
         }
 
+        /* ---------- Presentation: trình xem slide tối ưu trên mobile khi không hỗ trợ PDF nhúng ---------- */
+        let presStatusKey = 'Đang tải slide...', presStatusPct = '';
+        {
+            const box = $('#presBox'), frame = $('#presFrame'), mob = $('#presMob');
+            const prev = $('#presPrev'), next = $('#presNext'), pageEl = $('#presPage');
+            const stage = $('#presStage'), canvas = $('#presCanvas'), status = $('#presStatus');
+            const isTouchApple = /Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+            const useMobPdf = navigator.pdfViewerEnabled === false || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || isTouchApple;
+            if (useMobPdf && box && mob) {
+                frame && frame.remove();
+                mob.hidden = false;
+                box.classList.add('is-mob');
+                let pdfDoc = null, pageNum = 1, renderTask = null, started = false, lastW = 0;
+                const syncNav = () => {
+                    if (!pdfDoc) return;
+                    pageEl.textContent = `${pageNum} / ${pdfDoc.numPages}`;
+                    prev.disabled = pageNum <= 1;
+                    next.disabled = pageNum >= pdfDoc.numPages;
+                };
+                const renderPage = async n => {
+                    if (!pdfDoc) return;
+                    pageNum = Math.max(1, Math.min(pdfDoc.numPages, n));
+                    syncNav();
+                    if (renderTask) { try { renderTask.cancel() } catch (e) { } }
+                    const page = await pdfDoc.getPage(pageNum);
+                    const w = Math.max(280, stage.clientWidth || box.clientWidth || 320);
+                    lastW = w;
+                    const base = page.getViewport({ scale: 1 });
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    const vp = page.getViewport({ scale: (w / base.width) * dpr });
+                    canvas.width = Math.floor(vp.width);
+                    canvas.height = Math.floor(vp.height);
+                    const ctx = canvas.getContext('2d');
+                    renderTask = page.render({ canvasContext: ctx, viewport: vp });
+                    try {
+                        await renderTask.promise;
+                        status.hidden = true;
+                        stage.style.minHeight = '0';
+                        ScrollTrigger.refresh();
+                    } catch (err) {
+                        if (err && err.name !== 'RenderingCancelledException') throw err;
+                    }
+                };
+                const loadScript = src => new Promise((res, rej) => {
+                    if (window.pdfjsLib) return res();
+                    const s = document.createElement('script');
+                    s.src = src; s.onload = res; s.onerror = rej;
+                    document.head.appendChild(s);
+                });
+                const startMobPdf = async () => {
+                    if (started) return;
+                    started = true;
+                    try {
+                        await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+                        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+                        const task = window.pdfjsLib.getDocument('images/slide.pdf');
+                        task.onProgress = p => {
+                            if (p && p.total) {
+                                presStatusPct = ` ${Math.min(100, Math.round((p.loaded / p.total) * 100))}%`;
+                                status.textContent = T(presStatusKey) + presStatusPct;
+                            }
+                        };
+                        pdfDoc = await task.promise;
+                        await renderPage(1);
+                    } catch (e) {
+                        presStatusKey = 'Không thể tải xem trước trên trình duyệt này. Vui lòng nhấn nút bên trên để mở PDF.';
+                        presStatusPct = '';
+                        status.hidden = false;
+                        status.textContent = T(presStatusKey);
+                    }
+                };
+                prev.onclick = () => renderPage(pageNum - 1);
+                next.onclick = () => renderPage(pageNum + 1);
+                let sx = 0, sy = 0;
+                stage.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY }, { passive: true });
+                stage.addEventListener('pointerup', e => {
+                    const dx = e.clientX - sx, dy = e.clientY - sy;
+                    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) renderPage(pageNum + (dx < 0 ? 1 : -1));
+                }, { passive: true });
+                let rTimer;
+                addEventListener('resize', () => {
+                    if (!pdfDoc) return;
+                    clearTimeout(rTimer);
+                    rTimer = setTimeout(() => {
+                        const nw = stage.clientWidth;
+                        if (nw && Math.abs(nw - lastW) > 12) renderPage(pageNum);
+                    }, 180);
+                });
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); startMobPdf() } }, { rootMargin: '400px' });
+                    io.observe(box);
+                } else {
+                    startMobPdf();
+                }
+            }
+        }
+
         /* ---------- Chuyển ngôn ngữ ---------- */
-        const SK = '#grid,#rail,#tl,#ch,#mb,#vp,#vm,#vt,[data-n],#vh,#vf,#vd,#vp,#rk,#rv,#mt,#md,#ms,#mp,script,style', TN = [], TA = [];
+        const SK = '#grid,#rail,#tl,#ch,#mb,#vp,#vm,#vt,#presPage,#presStatus,[data-n],#vh,#vf,#vd,#vp,#rk,#rv,#mt,#md,#ms,#mp,script,style', TN = [], TA = [];
         const norm = s => s.replace(/\s+/g, ' ').trim();
         {
             const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const k = norm(n.nodeValue); if (k && !n.parentElement.closest(SK)) TN.push([n, k, n.nodeValue]) }
@@ -1797,6 +2027,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             document.documentElement.lang = { vi: 'vi', en: 'en', zh: 'zh-Hant' }[l];
             TN.forEach(([n, k, o]) => { n.nodeValue = o.replace(o.trim(), () => T(k)) }); TA.forEach(([e, a, k]) => e.setAttribute(a, T(k)));
             mb.textContent = T(nav.classList.contains('open') ? 'Đóng' : 'Menu');
+            const ps = $('#presStatus');
+            if (ps && !ps.hidden) ps.textContent = T(presStatusKey) + presStatusPct;
             document.title = T('Seoul – Tạp chí hành trình');
             renderDest(); renderFood();
             $$('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l))
