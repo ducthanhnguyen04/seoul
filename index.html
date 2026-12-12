@@ -567,29 +567,64 @@
         }
 
         .dish {
-            width: min(78vw, 300px);
+            width: min(76vw, 320px);
             background: var(--hanji);
             color: var(--ink);
             border-radius: var(--r);
-            padding: 1.6rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
             transform-style: preserve-3d;
             transition: transform .3s;
-            user-select: none
+            user-select: none;
+            box-shadow: 0 14px 32px rgba(14, 16, 19, .14)
+        }
+
+        .dish-img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: #d8ddd2
+        }
+
+        .dish-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            -webkit-user-drag: none;
+            pointer-events: none;
+            transition: transform .6s var(--e)
+        }
+
+        .dish:hover .dish-img img {
+            transform: scale(1.06)
+        }
+
+        .dish-body {
+            padding: 1.3rem 1.45rem 1.45rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1
         }
 
         .dish b {
-            font: 900 3rem/1 var(--serif);
+            font: 900 2.15rem/1.05 var(--serif);
             color: var(--red);
             display: block
         }
 
         .dish h3 {
-            margin: .6rem 0 .3rem
+            margin: .5rem 0 .35rem
+        }
+
+        .dish p {
+            font-size: .95rem
         }
 
         .dish span {
             display: block;
-            margin-top: 1rem;
+            margin-top: auto;
+            padding-top: .95rem;
             font-weight: 700
         }
 
@@ -1736,12 +1771,12 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             { n: 'Myeongdong', k: '명동', r: 'Mua sắm', g: '#c8332b,#1b2a5c', img: 'myeongdong.jpg', d: 'Thiên đường mua sắm của Seoul. Thỏa sức khám phá thời trang Hàn Quốc, mỹ phẩm và ẩm thực đường phố hấp dẫn.', sl: 'Tham quan', s: '2–3 giờ', p: 'Phố mua sắm Myeongdong, mỹ phẩm Hàn Quốc, quầy ẩm thực đường phố, cửa hàng thời trang.' },
             { n: 'N Seoul Tower', k: 'N서울타워', r: 'Ngắm cảnh', g: '#2f7d5b,#1b2a5c', img: 'nseoultower.jpg', d: 'Biểu tượng nổi tiếng của Seoul. Tận hưởng tầm nhìn toàn thành phố ngoạn mục và không khí lãng mạn trên cao.', sl: 'Tham quan', s: '1–2 giờ', p: 'Đài quan sát, Khóa tình yêu, Công viên Namsan, toàn cảnh thành phố về đêm.' }];
         const FOOD = [
-            ['김치찌개', 'Kimchi jjigae', 'Lẩu kimchi cay chua, ăn với cơm trắng.', '8.000–10.000₩ (≈150–185.000₫)'],
-            ['비빔밥', 'Bibimbap', 'Cơm trộn rau, trứng, gochujang. Phổ biến tại Gwangjang và Myeongdong.', '10.000–13.000₩ (≈185–240.000₫)'],
-            ['삼겹살', 'Samgyeopsal', 'Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.', '15.000–18.000₩/người (≈280–330.000₫)'],
-            ['떡볶이', 'Tteokbokki', 'Bánh gạo sốt cay ngọt, món ăn vặt đường phố.', '4.000–6.000₩ (≈75–110.000₫)'],
-            ['냉면', 'Naengmyeon', 'Mì lạnh nước dùng thanh, hợp mùa hè.', '10.000–12.000₩ (≈185–220.000₫)'],
-            ['호떡', 'Hotteok', 'Bánh rán nhân đường nâu và quế, hợp mùa đông.', '1.500–2.500₩ (≈28–46.000₫)']];
+            ['김치찌개', 'Kimchi jjigae', 'Lẩu kimchi cay chua, ăn với cơm trắng.', '8.000–10.000₩ (≈150–185.000₫)', 'kimchi-jjigae.jpg'],
+            ['비빔밥', 'Bibimbap', 'Cơm trộn rau, trứng, gochujang. Phổ biến tại Gwangjang và Myeongdong.', '10.000–13.000₩ (≈185–240.000₫)', 'bibimbap.jpg'],
+            ['삼겹살', 'Samgyeopsal', 'Thịt ba chỉ nướng, cuốn rau diếp với tỏi và ssamjang.', '15.000–18.000₩/người (≈280–330.000₫)', 'samgyeopsal.jpg'],
+            ['떡볶이', 'Tteokbokki', 'Bánh gạo sốt cay ngọt, món ăn vặt đường phố.', '4.000–6.000₩ (≈75–110.000₫)', 'tteokbokki.jpg'],
+            ['냉면', 'Naengmyeon', 'Mì lạnh nước dùng thanh, hợp mùa hè.', '10.000–12.000₩ (≈185–220.000₫)', 'naengmyeon.jpg'],
+            ['호떡', 'Hotteok', 'Bánh rán nhân đường nâu và quế, hợp mùa đông.', '1.500–2.500₩ (≈28–46.000₫)', 'hotteok.jpg']];
 
         /* ---------- Preloader (<2,5s) rồi mở màn ---------- */
         function intro() {
@@ -1838,7 +1873,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
 
         /* ---------- Ẩm thực: carousel kéo + quán tính + tilt 3D ---------- */
         const rail = $('#rail'), car = $('#car');
-        function renderFood() { rail.innerHTML = FOOD.map(f => `<article class="dish"><b>${f[0]}</b><h3>${f[1]}</h3><p>${T(f[2])}</p><span>${f[3].replace('/người', '/' + T('người'))}</span></article>`).join('') }
+        function renderFood() { rail.innerHTML = FOOD.map(f => `<article class="dish"><div class="dish-img"><img src="images/${f[4]}" alt="${f[1]}" loading="lazy" draggable="false" onerror="this.parentElement.remove()"></div><div class="dish-body"><b>${f[0]}</b><h3>${f[1]}</h3><p>${T(f[2])}</p><span>${f[3].replace('/người', '/' + T('người'))}</span></div></article>`).join('') }
         let x = 0, vx = 0, drag = false, sx = 0, px = 0; const maxX = () => Math.min(0, car.clientWidth - rail.scrollWidth);
         const clamp = v => Math.max(maxX(), Math.min(0, v));
         car.addEventListener('pointerdown', e => { drag = true; sx = px = e.clientX; car.setPointerCapture(e.pointerId); car.style.cursor = 'grabbing' });
