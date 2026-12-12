@@ -892,7 +892,11 @@
 
         @media(min-width:801px) {
             #nav {
-                gap: clamp(.8rem, 1.6vw, 1.6rem)
+                gap: clamp(.55rem, 1.2vw, 1.4rem)
+            }
+
+            #nav a {
+                white-space: nowrap
             }
         }
 
@@ -1126,8 +1130,19 @@
             color: var(--ink)
         }
 
+        .pres-sec {
+            background: #f5f1e8;
+            color: var(--ink)
+        }
+
+        .pres-wrap {
+            max-width: 1280px;
+            margin-inline: auto
+        }
+
         .map-sec .big::after,
-        .char-sec .big::after {
+        .char-sec .big::after,
+        .pres-sec .big::after {
             content: "";
             display: block;
             width: 56px;
@@ -1138,9 +1153,33 @@
         }
 
         .map-sec .hint,
-        .char-sec .hint {
+        .char-sec .hint,
+        .pres-sec .hint {
             color: #4a453e;
             margin-bottom: 2rem
+        }
+
+        .pres-sec .hint {
+            max-width: 42rem;
+            margin-bottom: 1.5rem
+        }
+
+        .pres-box {
+            margin-top: 2rem;
+            width: 100%;
+            height: clamp(460px, 72svh, 780px);
+            border-radius: var(--r);
+            overflow: hidden;
+            background: #2b2b2b;
+            border: 1px solid rgba(14, 16, 19, .12);
+            box-shadow: 0 18px 44px rgba(14, 16, 19, .12)
+        }
+
+        .pres-box iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0
         }
 
         .map-box,
@@ -1168,20 +1207,28 @@
         @media(max-width:800px) {
 
             .map-sec .big::after,
-            .char-sec .big::after {
+            .char-sec .big::after,
+            .pres-sec .big::after {
                 width: 44px;
                 margin-top: .5rem
             }
 
             .map-sec .hint,
-            .char-sec .hint {
+            .char-sec .hint,
+            .pres-sec .hint {
                 margin-bottom: 1.25rem;
                 font-size: .95rem
             }
 
             .map-box,
-            .char-box {
+            .char-box,
+            .pres-box {
                 border-radius: 10px
+            }
+
+            .pres-box {
+                margin-top: 1.4rem;
+                height: clamp(380px, 62svh, 640px)
             }
 
             .map-box img,
@@ -1228,7 +1275,7 @@
         <nav id="nav"><a href="#mua">Bốn mùa</a><a href="#diem-den">Điểm đến</a><a href="#lich-su">Lịch sử</a><a
                 href="#am-thuc">Ẩm thực</a><a href="#poster">Poster</a><a href="#video">Video</a><a href="#map">Bản
                 đồ</a><a href="#character">Nhân vật</a><a href="#game">Trò
-                chơi</a></nav>
+                chơi</a><a href="#presentation">Presentation</a></nav>
     </header>
 
     <main id="top">
@@ -1404,6 +1451,17 @@
             </div>
         </section>
 
+        <section id="presentation" class="pres-sec">
+            <div class="pres-wrap">
+                <h2 class="big">Presentation</h2>
+                <p class="hint">Bài thuyết trình dự án: cách chúng tôi thực hiện nội dung, hình ảnh, poster, video, trang web và trò chơi bằng AI.</p>
+                <a href="images/slide.pdf" target="_blank" rel="noopener noreferrer" class="cta mag">Mở bài thuyết trình (PDF)</a>
+                <div class="pres-box">
+                    <iframe src="images/slide.pdf" title="Presentation PDF" aria-label="Bài thuyết trình dự án Seoul (PDF)" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
         <div id="gmodal" role="dialog" aria-modal="true" aria-label="Trò chơi Seoul" hidden>
             <div class="gframe-wrap">
                 <button id="gx" type="button" aria-label="Đóng">×</button>
@@ -1439,6 +1497,7 @@ Video|Video|影片
 Bản đồ|Map|地圖
 Nhân vật|Character|角色
 Trò chơi|Game|遊戲
+Presentation|Presentation|簡報
 Hành trình|Journey|旅程
 Seoul,|Seoul,|首爾,
 bốn mùa|four seasons|四季
@@ -1516,6 +1575,9 @@ Bảng thiết kế nhân vật Lâm Tiểu Hạ|Lin Xiaoxia character design sh
 Trò chơi Seoul|Seoul Game|首爾小遊戲
 Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.|Explore Seoul through a fun mini challenge. Click the button below to start playing.|透過有趣的小挑戰探索首爾。點擊下方按鈕開始遊玩。
 Play Game|Play Game|Play Game
+Bài thuyết trình dự án: cách chúng tôi thực hiện nội dung, hình ảnh, poster, video, trang web và trò chơi bằng AI.|Our project presentation: how we made the text, images, poster, video, website and games with AI.|專案簡報：我們如何運用 AI 製作文字、圖片、海報、影片、網站與小遊戲。
+Mở bài thuyết trình (PDF)|Open the presentation (PDF)|開啟簡報 (PDF)
+Bài thuyết trình dự án Seoul (PDF)|Seoul project presentation (PDF)|首爾專案簡報 (PDF)
 © 2026 Seoul – Hành trình. Giá và quy định có thể thay đổi, hãy kiểm tra trước chuyến đi.|© 2026 Seoul – Journey. Prices and rules may change; check before you travel.|© 2026 首爾・旅程。價格與規定可能變動,出發前請再確認。
 Menu|Menu|選單
 Đóng|Close|關閉
@@ -1694,7 +1756,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         if (!RM) {
             gsap.from('.pp', { scale: .88, opacity: 0, y: 40, duration: 1, stagger: .15, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pp', start: 'top 80%' } });
             gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } });
-            ['.map-box', '.char-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
+            ['.map-box', '.char-box', '.pres-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
         }
         {
             const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
