@@ -2075,6 +2075,116 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         { let s = 'en'; try { s = localStorage.getItem('lang') || 'en' } catch (e) { } setLang(s); ScrollTrigger.refresh() }
 
     </script>
+    <!-- ===== Hiệu ứng bổ sung ===== -->
+    <style>
+        .fx-tl .era::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(var(--p,0));transform-origin:top}
+        .fx-tl .era li{position:relative}
+        .fx-tl .era li::before{content:"";position:absolute;left:-7px;top:.55rem;width:13px;height:13px;border-radius:50%;background:var(--hanji);border:2px solid var(--ink);transition:.4s}
+        .fx-tl .era li.on::before{background:var(--red);border-color:var(--red);box-shadow:0 0 0 6px rgba(200,51,43,.18)}
+        .fx-tl .era b{color:#8d877f;transition:color .4s}
+        .fx-tl .era li.on b{color:var(--red)}
+        .game-sec{position:relative}
+        .pearl{position:absolute;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+        .pearl i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a9806a,#3b2118 45%,#140b08);box-shadow:0 14px 24px rgba(14,16,19,.22);animation:bob var(--t) ease-in-out infinite alternate}
+        @keyframes bob{to{transform:translate(8px,-28px)}}
+        .map-box{position:relative;cursor:zoom-in}
+        .map-box::after{content:"⤢";position:absolute;right:12px;bottom:12px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:rgba(14,16,19,.75);color:#fff;font-size:1.4rem;pointer-events:none}
+        #zoom{position:fixed;inset:0;z-index:95;background:rgba(14,16,19,.94);overflow:hidden;touch-action:none;display:grid;place-items:center;cursor:grab}
+        #zoom[hidden]{display:none}
+        #zoom img{max-width:94vw;max-height:90vh;user-select:none;will-change:transform}
+        #zoom button{position:absolute;top:1rem;right:1rem;width:48px;height:48px;border-radius:50%;border:1px solid #fff;background:#0e1013;color:#fff;font-size:1.5rem;cursor:pointer;z-index:1}
+        .sky{position:absolute;left:0;bottom:6.5rem;width:100%;height:11rem;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linejoin:round;opacity:.75;pointer-events:none}
+        .sky path{stroke-dasharray:1;stroke-dashoffset:0}
+    </style>
+    <script>
+    (() => {
+        const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+        const q = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+
+        /* 1. Lịch sử: đường thời gian vẽ theo cuộn */
+        if (!still) {
+            q('#lich-su').classList.add('fx-tl');
+            const era = q('.era');
+            ScrollTrigger.create({ trigger: era, start: 'top 70%', end: 'bottom 70%', onUpdate: s => era.style.setProperty('--p', s.progress) });
+            all('.era li').forEach(li => ScrollTrigger.create({ trigger: li, start: 'top 70%', onEnter: () => li.classList.add('on'), onLeaveBack: () => li.classList.remove('on') }));
+        }
+
+        /* 2. Trò chơi: trân châu lơ lửng, né con trỏ */
+        const game = q('#game');
+        const pearls = [[62,14,54],[78,30,86],[90,12,34],[70,62,40],[86,66,62],[56,80,28],[94,44,24],[48,8,22]].map(([x,y,s], i) => {
+            const p = document.createElement('span');
+            p.className = 'pearl'; p.setAttribute('aria-hidden', 'true');
+            p.style.cssText = `left:${x}%;top:${y}%;width:${s}px;height:${s}px`;
+            p.innerHTML = `<i style="--t:${2.4 + i % 4 * .6}s"></i>`;
+            game.appendChild(p); return p;
+        });
+        if (!still) {
+            game.addEventListener('pointermove', e => {
+                const g = game.getBoundingClientRect();
+                pearls.forEach(p => {
+                    const dx = g.left + p.offsetLeft + p.offsetWidth / 2 - e.clientX, dy = g.top + p.offsetTop + p.offsetHeight / 2 - e.clientY;
+                    const d = Math.hypot(dx, dy) || 1, f = Math.max(0, 160 - d) * .6;
+                    p.style.transform = `translate(${dx / d * f}px,${dy / d * f}px)`;
+                });
+            });
+            game.addEventListener('pointerleave', () => pearls.forEach(p => p.style.transform = ''));
+        }
+
+        /* 3. Bản đồ: phóng to, kéo, chụm hai ngón */
+        const map = q('.map-box img');
+        if (map) {
+            const z = document.createElement('div');
+            z.id = 'zoom'; z.hidden = true; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('data-lenis-prevent', '');
+            z.innerHTML = '<button type="button">×</button><img alt="" draggable="false">';
+            document.body.appendChild(z);
+            const img = z.querySelector('img'), x = z.querySelector('button'), pts = new Map();
+            let k = 1, tx = 0, ty = 0, moved = false;
+            const draw = () => { if (k === 1) tx = ty = 0; img.style.transform = `translate(${tx}px,${ty}px) scale(${k})`; };
+            const zoom = n => { n = Math.min(5, Math.max(1, n)); tx *= n / k; ty *= n / k; k = n; draw(); };
+            const open = () => { img.src = map.currentSrc || map.src; img.alt = map.alt; x.setAttribute('aria-label', T('Đóng')); k = 1; draw(); z.hidden = false; lenis && lenis.stop(); document.body.style.overflow = 'hidden'; x.focus(); if (!still) gsap.fromTo(z, { opacity: 0 }, { opacity: 1, duration: .35 }); };
+            const close = () => { z.hidden = true; pts.clear(); lenis && lenis.start(); document.body.style.overflow = ''; map.focus(); };
+            map.tabIndex = 0; map.setAttribute('role', 'button');
+            map.addEventListener('click', open);
+            map.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+            x.onclick = close;
+            addEventListener('keydown', e => { if (e.key === 'Escape' && !z.hidden) close(); });
+            z.addEventListener('wheel', e => { e.preventDefault(); zoom(k * (e.deltaY < 0 ? 1.15 : .87)); }, { passive: false });
+            z.addEventListener('dblclick', () => zoom(k > 1 ? 1 : 2.5));
+            z.addEventListener('pointerdown', e => { if (e.target === x) return; if (!pts.size) moved = false; pts.set(e.pointerId, e); z.setPointerCapture(e.pointerId); });
+            z.addEventListener('pointermove', e => {
+                const o = pts.get(e.pointerId); if (!o) return;
+                const dx = e.clientX - o.clientX, dy = e.clientY - o.clientY;
+                if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+                if (pts.size === 2) {
+                    const b = [...pts].find(([id]) => id !== e.pointerId)[1];
+                    const before = Math.hypot(o.clientX - b.clientX, o.clientY - b.clientY);
+                    pts.set(e.pointerId, e); moved = true;
+                    if (before) zoom(k * Math.hypot(e.clientX - b.clientX, e.clientY - b.clientY) / before);
+                } else { pts.set(e.pointerId, e); if (k > 1) { tx += dx; ty += dy; draw(); } }
+            });
+            ['pointerup', 'pointercancel'].forEach(n => z.addEventListener(n, e => {
+                const had = pts.delete(e.pointerId);
+                if (had && n === 'pointerup' && !moved && k === 1 && document.elementFromPoint(e.clientX, e.clientY) === z) close();
+            }));
+        }
+
+        /* 5. Footer: skyline Seoul vẽ dần */
+        q('footer').insertAdjacentHTML('beforeend', `<svg class="sky" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path pathLength="1" d="M0 178H60V120H95V178M110 178V95H150V178M165 178V135H200V178"/>
+            <path pathLength="1" d="M220 178V140H430V178M205 140Q260 132 275 105H375Q390 132 445 140ZM250 105Q290 96 295 78H355Q360 96 400 105M300 178V155Q325 135 350 155V178"/>
+            <path pathLength="1" d="M460 178Q590 70 660 92Q730 70 850 178M652 92V48H668V92M638 48H682L674 32H646ZM660 32V2"/>
+            <path pathLength="1" d="M880 178L900 30Q910 10 920 30L940 178M960 178V100H1000V178M1015 178V65H1060V178M1075 178V125H1125V178H1200"/>
+        </svg>`);
+
+        if (!still) {
+            /* 4. Tiêu đề các mục trượt lên */
+            all('section .big').forEach(h => gsap.fromTo(h, { clipPath: 'inset(0 0 100% 0)', y: 50 }, { clipPath: 'inset(-30% 0 -20% 0)', y: 0, duration: 1, ease: 'expo.out', clearProps: 'clipPath,transform', scrollTrigger: { trigger: h, start: 'top 90%' } }));
+            gsap.fromTo('.sky path', { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', stagger: .2, scrollTrigger: { trigger: 'footer', start: 'top 85%', end: 'bottom bottom', scrub: true } });
+        }
+        ScrollTrigger.refresh();
+        addEventListener('load', () => ScrollTrigger.refresh());
+    })();
+    </script>
 </body>
 
 </html>
