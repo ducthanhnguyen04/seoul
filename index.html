@@ -1598,6 +1598,7 @@
                 <h2 class="big">Trò chơi Seoul</h2>
                 <p class="lead">Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.</p>
                 <button class="cta mag" id="playBtn" type="button">Play Game</button>
+                <button class="cta mag" id="playBtn2" type="button" style="margin-left:1rem">Boss Battle 3D</button>
             </div>
         </section>
 
@@ -1888,8 +1889,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         /* ---------- Mở game.html khi bấm Play Game ---------- */
         {
             const gm = $('#gmodal'), gf = $('#gframe');
-            const openG = () => {
-                gf.src = 'game.html';
+            const openG = (src = 'game.html') => {
+                gf.src = src;
                 gm.hidden = false;
                 lenis && lenis.stop();
                 gf.addEventListener('load', () => {
@@ -1906,7 +1907,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
                 lenis && lenis.start();
                 $('#playBtn').focus();
             };
-            $('#playBtn').onclick = openG;
+            $('#playBtn').onclick = () => openG();
+            $('#playBtn2').onclick = () => openG('quiz3d.html?lang=' + (typeof lang === 'string' ? lang : ''));
             $('#gx').onclick = closeG;
             gm.addEventListener('click', e => { if (e.target === gm) closeG() });
             addEventListener('keydown', e => { if (e.key === 'Escape' && !gm.hidden) closeG() });
