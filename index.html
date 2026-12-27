@@ -1330,6 +1330,10 @@
             background: #fff
         }
 
+        .char-box+.char-box {
+            margin-top: clamp(1.25rem, 3vw, 2rem)
+        }
+
         .map-box img,
         .char-box img {
             width: 100%;
@@ -1591,6 +1595,9 @@
             <div class="char-box">
                 <img src="images/character.png" alt="Bảng thiết kế nhân vật Lâm Tiểu Hạ" loading="lazy">
             </div>
+            <div class="char-box">
+                <img src="images/character2.png" alt="Lâm Tiểu Hạ phát bản đồ du lịch Seoul trên phố" loading="lazy">
+            </div>
         </section>
 
         <section id="game" class="game-sec"><span class="bgk" aria-hidden="true">놀이</span>
@@ -1740,6 +1747,7 @@ Lên kế hoạch chuyến đi với lộ trình 3 ngày 2 đêm tại Seoul cù
 Bản đồ hành trình Seoul 3 ngày 2 đêm|Seoul 3-day 2-night itinerary map|首爾 3 天 2 夜行程地圖
 Hồ sơ thiết kế nhân vật đồng hành trong hành trình khám phá Seoul.|Character design sheet for our Seoul travel story.|首爾旅程故事的角色設計設定圖。
 Bảng thiết kế nhân vật Lâm Tiểu Hạ|Lin Xiaoxia character design sheet|林小夏角色設計設定圖
+Lâm Tiểu Hạ phát bản đồ du lịch Seoul trên phố|Lin Xiaoxia handing out Seoul travel maps on the street|林小夏在首爾街頭發送旅遊地圖
 Trò chơi Seoul|Seoul Game|首爾小遊戲
 Khám phá Seoul qua một thử thách nhỏ thú vị. Nhấn nút bên dưới để bắt đầu chơi.|Explore Seoul through a fun mini challenge. Click the button below to start playing.|透過有趣的小挑戰探索首爾。點擊下方按鈕開始遊玩。
 Play Game|Play Game|Play Game
@@ -1929,7 +1937,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
         if (!RM) {
             gsap.from('.pp', { scale: .88, opacity: 0, y: 40, duration: 1, stagger: .15, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: '.pp', start: 'top 80%' } });
             gsap.fromTo('#vbox', { clipPath: 'inset(10% 10% 10% 10% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', ease: 'none', scrollTrigger: { trigger: '#vbox', start: 'top 90%', end: 'top 30%', scrub: true } });
-            ['.map-box', '.char-box', '.pres-box'].forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
+            $$('.map-box, .char-box, .pres-box').forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
         }
         {
             const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
