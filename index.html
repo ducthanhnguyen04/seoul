@@ -1940,7 +1940,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             $$('.map-box, .char-box, .pres-box').forEach(s => gsap.from(s, { scale: .94, opacity: 0, y: 36, duration: 1, ease: EASE, clearProps: 'transform,opacity', scrollTrigger: { trigger: s, start: 'top 92%' } }));
         }
         {
-            const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false;
+            const v = $('#vid'), pb = $('#vp'), mt = $('#vm'), sk = $('#vs'), tm = $('#vt'); let manual = false, seeking = false, userMuted = false, inView = false;
             const ft = s => { if (!isFinite(s)) return '0:00'; const m = Math.floor(s / 60), c = Math.floor(s % 60); return `${m}:${c < 10 ? '0' : ''}${c}` };
             const upd = () => {
                 const d = v.duration || 0, c = v.currentTime || 0;
@@ -1949,7 +1949,24 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             };
             $('source', v).addEventListener('error', () => { v.remove(); $('.vctl').hidden = true });
             const sync = () => { pb.textContent = v.paused ? '▶' : '❚❚'; pb.setAttribute('aria-pressed', !v.paused) };
-            v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+            const syncMute = () => { mt.textContent = v.muted ? '🔇' : '🔊'; mt.setAttribute('aria-pressed', !v.muted) };
+            const playSmart = async () => {
+                if (!document.contains(v) || manual || !inView) return;
+                if (!userMuted) {
+                    v.muted = false;
+                    syncMute();
+                    try {
+                        await v.play();
+                        if (!inView || manual) v.pause();
+                        return;
+                    } catch (err) {
+                        v.muted = true;
+                        syncMute();
+                    }
+                }
+                if (inView && !manual) v.play().catch(() => { });
+            };
+            v.addEventListener('play', sync); v.addEventListener('pause', sync); v.addEventListener('volumechange', syncMute); sync(); syncMute();
             v.addEventListener('loadedmetadata', upd); v.addEventListener('timeupdate', upd);
             sk.addEventListener('pointerdown', () => { seeking = true });
             sk.addEventListener('input', () => {
@@ -1961,9 +1978,29 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
                 }
             });
             ['pointerup', 'pointercancel', 'change'].forEach(ev => sk.addEventListener(ev, () => { seeking = false }));
-            pb.onclick = () => { if (v.paused) { manual = false; v.play().catch(() => { }) } else { manual = true; v.pause() } };
-            mt.onclick = () => { v.muted = !v.muted; mt.textContent = v.muted ? '🔇' : '🔊'; mt.setAttribute('aria-pressed', !v.muted) };
-            if (!RM) new IntersectionObserver(([e]) => { if (!document.contains(v)) return; if (e.isIntersecting && !manual) v.play().catch(() => { }); else v.pause() }, { threshold: .5 }).observe(v)
+            pb.onclick = () => {
+                if (v.paused) {
+                    manual = false;
+                    if (!userMuted) { v.muted = false; syncMute() }
+                    v.play().catch(() => { v.muted = true; syncMute(); v.play().catch(() => { }) });
+                } else { manual = true; v.pause() }
+            };
+            mt.onclick = () => {
+                v.muted = !v.muted;
+                userMuted = v.muted;
+                syncMute();
+                if (!v.muted && v.paused && !manual) v.play().catch(() => { });
+            };
+            const onGesture = e => {
+                if (e.target && e.target.closest && e.target.closest('#vm, #vp')) return;
+                if (inView && !manual && !userMuted && v.muted) playSmart();
+            };
+            ['click', 'touchend', 'keydown'].forEach(ev => addEventListener(ev, onGesture, { passive: true, capture: true }));
+            if (!RM) new IntersectionObserver(([e]) => {
+                if (!document.contains(v)) return;
+                inView = e.isIntersecting;
+                if (inView && !manual) playSmart(); else v.pause();
+            }, { threshold: .5 }).observe(v)
         }
 
         /* ---------- Presentation: trình xem slide tối ưu trên mobile khi không hỗ trợ PDF nhúng ---------- */
