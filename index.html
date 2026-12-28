@@ -1139,6 +1139,25 @@
             cursor: pointer
         }
 
+        .vctl button.vm-pulse {
+            border-color: var(--gold);
+            animation: vmPulse 1.6s ease-out infinite
+        }
+
+        @keyframes vmPulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, .65)
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(212, 175, 55, 0)
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0)
+            }
+        }
+
         #vs {
             flex: 1;
             min-width: 0;
@@ -1949,7 +1968,11 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             };
             $('source', v).addEventListener('error', () => { v.remove(); $('.vctl').hidden = true });
             const sync = () => { pb.textContent = v.paused ? '▶' : '❚❚'; pb.setAttribute('aria-pressed', !v.paused) };
-            const syncMute = () => { mt.textContent = v.muted ? '🔇' : '🔊'; mt.setAttribute('aria-pressed', !v.muted) };
+            const syncMute = () => {
+                mt.textContent = v.muted ? '🔇' : '🔊';
+                mt.setAttribute('aria-pressed', !v.muted);
+                mt.classList.toggle('vm-pulse', v.muted && !userMuted && inView && !v.paused);
+            };
             const playSmart = async () => {
                 if (!document.contains(v) || manual || !inView) return;
                 if (!userMuted) {
@@ -1966,7 +1989,7 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
                 }
                 if (inView && !manual) v.play().catch(() => { });
             };
-            v.addEventListener('play', sync); v.addEventListener('pause', sync); v.addEventListener('volumechange', syncMute); sync(); syncMute();
+            v.addEventListener('play', () => { sync(); syncMute() }); v.addEventListener('pause', () => { sync(); syncMute() }); v.addEventListener('volumechange', syncMute); sync(); syncMute();
             v.addEventListener('loadedmetadata', upd); v.addEventListener('timeupdate', upd);
             sk.addEventListener('pointerdown', () => { seeking = true });
             sk.addEventListener('input', () => {
@@ -1999,8 +2022,8 @@ Tuyết phủ làng cổ Jeonju|Snow over Jeonju old village|積雪的全州古�
             if (!RM) new IntersectionObserver(([e]) => {
                 if (!document.contains(v)) return;
                 inView = e.isIntersecting;
-                if (inView && !manual) playSmart(); else v.pause();
-            }, { threshold: .5 }).observe(v)
+                if (inView && !manual) playSmart(); else { v.pause(); syncMute() }
+            }, { threshold: .3 }).observe($('#vbox'))
         }
 
         /* ---------- Presentation: trình xem slide tối ưu trên mobile khi không hỗ trợ PDF nhúng ---------- */
